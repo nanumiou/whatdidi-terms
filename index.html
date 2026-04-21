@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>뭐했지 (WhatDidI) - 서비스 이용약관 (Terms of Service)</title>
+    <title>뭐했지 (DidI) - 서비스 이용약관 (Terms of Service)</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Outfit:wght@500;700&display=swap"
@@ -167,14 +167,14 @@
 
     <div class="container">
         <header>
-            <h1>뭐했지 (WhatDidI)</h1>
+            <h1>뭐했지 (DidI)</h1>
             <p>서비스 이용약관 (Terms of Service)</p>
             <p class="last-updated">최종 수정일: 2026년 4월 21일</p>
         </header>
 
         <section>
             <h2>제 1 조 (목적)</h2>
-            <p>본 약관은 "뭐했지 (WhatDidI)" 앱(이하 '서비스')을 제공하는 프랜홀딩스(이하 '회사')와 이를 이용하는 회원간의 권리, 의무 및 책임사항을 규정함을 목적으로 합니다.</p>
+            <p>본 약관은 "뭐했지 (DidI)" 앱(이하 '서비스')을 제공하는 프랜홀딩스(이하 '회사')와 이를 이용하는 회원간의 권리, 의무 및 책임사항을 규정함을 목적으로 합니다.</p>
         </section>
 
         <section>
@@ -245,9 +245,13 @@
         </section>
 
         <div class="footer">
-            &copy; 2026 WhatDidI. All rights reserved.
+            &copy; <span id="display-year"></span> Franholdings. All rights reserved.
         </div>
     </div>
+
+    <script>
+        document.getElementById('display-year').innerText = new Date().getFullYear();
+    </script>
 
 </body>
 

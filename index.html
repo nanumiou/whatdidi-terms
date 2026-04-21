@@ -36,15 +36,68 @@
         }
 
         .container {
-            max-width: 800px;
+            max-width: 850px;
             margin: 0 auto;
             background: var(--card-bg);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
             padding: 60px;
             border-radius: 20px;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
             border: 1px solid var(--border-color);
+            position: relative;
+        }
+
+        /* Language Switcher */
+        .lang-switcher {
+            position: absolute;
+            top: 24px;
+            right: 40px;
+            display: flex;
+            gap: 8px;
+            background: #f1f5f9;
+            padding: 4px;
+            border-radius: 10px;
+        }
+
+        .lang-btn {
+            padding: 6px 14px;
+            border: none;
+            background: none;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-sub);
+            border-radius: 8px;
+            transition: all 0.2s;
+        }
+
+        .lang-btn.active {
+            background: white;
+            color: var(--accent);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Language Content Control */
+        [data-lang-content] {
+            display: none;
+        }
+
+        [data-lang-content].active {
+            display: block;
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(5px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
         header {
@@ -69,14 +122,14 @@
         }
 
         section {
-            margin-bottom: 40px;
+            margin-bottom: 45px;
         }
 
         h2 {
             font-family: 'Outfit', sans-serif;
-            font-size: 1.4rem;
+            font-size: 1.5rem;
             font-weight: 700;
-            margin-bottom: 20px;
+            margin-bottom: 24px;
             color: var(--primary);
             border-bottom: 2px solid var(--accent);
             display: inline-block;
@@ -97,7 +150,7 @@
         }
 
         .term-box h3 {
-            font-size: 1rem;
+            font-size: 1.1rem;
             margin-bottom: 12px;
             color: var(--primary);
             font-weight: 700;
@@ -151,9 +204,17 @@
             font-weight: 600;
         }
 
-        @media (max-width: 600px) {
+        @media (max-width: 650px) {
             .container {
-                padding: 30px;
+                padding: 40px 24px;
+            }
+
+            .lang-switcher {
+                position: relative;
+                top: 0;
+                right: 0;
+                justify-content: center;
+                margin-bottom: 30px;
             }
 
             h1 {
@@ -166,83 +227,280 @@
 <body>
 
     <div class="container">
-        <header>
-            <h1>뭐했지 (DidI)</h1>
-            <p>서비스 이용약관 (Terms of Service)</p>
-            <p class="last-updated">최종 수정일: 2026년 4월 21일</p>
-        </header>
+        <!-- Language Switcher -->
+        <div class="lang-switcher">
+            <button class="lang-btn" onclick="setLanguage('ko')">한국어</button>
+            <button class="lang-btn" onclick="setLanguage('en')">English</button>
+            <button class="lang-btn" onclick="setLanguage('ja')">日本語</button>
+        </div>
 
-        <section>
-            <h2>제 1 조 (목적)</h2>
-            <p>본 약관은 "뭐했지 (DidI)" 앱(이하 '서비스')을 제공하는 프랜홀딩스(이하 '회사')와 이를 이용하는 회원간의 권리, 의무 및 책임사항을 규정함을 목적으로 합니다.</p>
-        </section>
+        <!-- KOREAN CONTENT -->
+        <div data-lang-content="ko">
+            <header>
+                <h1>뭐했지 (DidI)</h1>
+                <p>서비스 이용약관 (Terms of Service)</p>
+                <p class="last-updated"><span id="last-updated-label-ko">최종 수정일:</span> <span
+                        class="last-updated-date"></span></p>
+            </header>
 
-        <section>
-            <h2>제 2 조 (서비스의 내용)</h2>
-            <p>'서비스'는 인공지능(AI) 기술 및 스마트폰 센서 데이터를 활용하여 다음의 기능을 제공합니다.</p>
-            <div class="term-box">
+            <section>
+                <h2>제 1 조 (목적)</h2>
+                <p>본 약관은 "뭐했지 (DidI)" 앱(이하 '서비스')을 제공하는 프랜홀딩스(이하 '회사')와 이를 이용하는 회원간의 권리, 의무 및 책임사항을 규정함을 목적으로 합니다.</p>
+            </section>
+
+            <section>
+                <h2>제 2 조 (서비스의 내용)</h2>
+                <p>'서비스'는 인공지능(AI) 기술 및 스마트폰 센서 데이터를 활용하여 다음의 기능을 제공합니다.</p>
+                <div class="term-box">
+                    <ul>
+                        <li><strong>자동 타임라인 기록:</strong> 위치 및 앱 사용 데이터를 바탕으로 하루 일정을 자동으로 재구성.</li>
+                        <li><strong>AI 데일리 인사이트:</strong> 기록된 데이터를 분석하여 개인화된 피드백 및 일기 요약 제공.</li>
+                        <li><strong>데이터 분석 리포트:</strong> 주간/월간 단위의 시간 관리 통계 제공.</li>
+                    </ul>
+                </div>
+                <p class="important-text">※ 본 서비스는 사용자의 기록 편의를 돕는 도구이며, AI 인사이트 및 자동 기록 결과가 실제와 다를 수 있음을 인지하고 참고용으로만
+                    활용해야 합니다.</p>
+            </section>
+
+            <section>
+                <h2>제 3 조 (유료 서비스 및 구독)</h2>
+                <p>'서비스'는 원활한 기능 제공을 위해 유료 구독 모델을 기반으로 운영됩니다.</p>
+                <div class="term-box">
+                    <h3>1. 구독 상품 및 결제</h3>
+                    <ul>
+                        <li>회원은 월간 또는 연간 단위의 구독 상품을 구매할 수 있습니다.</li>
+                        <li>결제는 Google Play Store의 결제 시스템을 통해 이루어지며, 관련 정책은 구글의 약관을 따릅니다.</li>
+                    </ul>
+                    <h3>2. 무료 체험 프로모션</h3>
+                    <ul>
+                        <li>회사는 신규 가입 또는 특정 이벤트 기간 동안 별도의 무료 체험 기간을 제공할 수 있습니다.</li>
+                        <li>무료 체험의 구체적인 기간과 조건은 결제 화면(Paywall)에 명시된 내용을 우선하며, 체험 종료 전 구글 플레이의 시스템 알림을 통해 결제 예정임을 안내합니다.
+                        </li>
+                    </ul>
+                    <h3>3. 해지 및 환불</h3>
+                    <ul>
+                        <li>구독 해지는 상시 가능하며, 구글 플레이 스토어 '구독 관리'에서 직접 처리해야 합니다.</li>
+                        <li>이미 결제된 기간에 대한 환불은 구글 플레이 환불 정책에 따라 처리됩니다.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section>
+                <h2>제 4 조 (회사의 포인트 및 의무)</h2>
+                <p>1. 회사는 안정적인 서비스 제공을 위해 최선을 다합니다.</p>
+                <p>2. 회사는 사용자의 데이터를 개인정보 처리방침에 따라 철저히 보호하며, 모든 데이터는 기기 내 처리를 원칙으로 하여 외부 유출을 방지합니다.</p>
+                <p>3. 회사는 AI 기술의 특성상 발생할 수 있는 답변의 미비함이나 데이터 오류에 대해 고의적인 과실이 없는 한 책임을 지지 않습니다.</p>
+            </section>
+
+            <section>
+                <h2>제 5 조 (사용자의 의무)</h2>
+                <p>사용자는 다음 행위를 하여서는 안 됩니다.</p>
                 <ul>
-                    <li><strong>자동 타임라인 기록:</strong> 위치 및 앱 사용 데이터를 바탕으로 하루 일정을 자동으로 재구성.</li>
-                    <li><strong>AI 데일리 인사이트:</strong> 기록된 데이터를 분석하여 개인화된 피드백 및 일기 요약 제공.</li>
-                    <li><strong>데이터 분석 리포트:</strong> 주간/월간 단위의 시간 관리 통계 제공.</li>
+                    <li>서비스의 코드를 역설계(Reverse Engineering) 하거나 비정상적인 방법으로 서버에 접근하는 행위.</li>
+                    <li>타인의 계정을 도용하거나 결제 정보를 부정하게 사용하는 행위.</li>
+                    <li>기록된 데이터를 타인의 프라이버시를 침해하는 목적으로 악용하는 행위.</li>
                 </ul>
-            </div>
-            <p class="important-text">※ 본 서비스는 사용자의 기록 편의를 돕는 도구이며, AI 인사이트 및 자동 기록 결과가 실제와 다를 수 있음을 인지하고 참고용으로만 활용해야 합니다.</p>
-        </section>
+            </section>
 
-        <section>
-            <h2>제 3 조 (유료 서비스 및 구독)</h2>
-            <p>'서비스'는 원활한 기능 제공을 위해 유료 구독 모델을 기반으로 운영됩니다.</p>
-            <div class="term-box">
-                <h3>1. 구독 상품 및 결제</h3>
+            <section>
+                <h2>제 6 조 (서비스의 중단 및 변경)</h2>
+                <p>회사는 다음의 경우 서비스의 전부 또는 일부를 중단할 수 있습니다.</p>
                 <ul>
-                    <li>회원은 월간 또는 연간 단위의 구독 상품을 구매할 수 있습니다.</li>
-                    <li>결제는 Google Play Store의 결제 시스템을 통해 이루어지며, 관련 정책은 구글의 약관을 따릅니다.</li>
+                    <li>서버 점검, 시스템 보안 업데이트 등 불가피한 유지보수가 필요한 경우.</li>
+                    <li>천재지변, 전시 등 국가 비상사태로 인해 서비스를 제공할 수 없는 경우.</li>
+                    <li>AI 엔진 등 외부 API 공급처의 장애로 인해 주요 기능 수행이 불가능한 경우.</li>
                 </ul>
-                <h3>2. 무료 체험 프로모션</h3>
+            </section>
+
+            <section>
+                <h2>제 7 조 (준거법 및 관할)</h2>
+                <p>본 약관에 정하지 않은 사항과 본 약관의 해석에 대해서는 대한민국 관련 법령에 따르며, 서비스 이용과 관련하여 발생한 분쟁에 대해서는 회사의 본사 소재지를 관할하는 법원을 전합 관할
+                    법원으로 합니다.</p>
+            </section>
+        </div>
+
+        <!-- ENGLISH CONTENT -->
+        <div data-lang-content="en">
+            <header>
+                <h1>DidI</h1>
+                <p>Terms of Service</p>
+                <p class="last-updated"><span id="last-updated-label-en">Last Updated:</span> <span
+                        class="last-updated-date"></span></p>
+            </header>
+
+            <section>
+                <h2>Article 1 (Purpose)</h2>
+                <p>These Terms of Service (the "Terms") aim to prescribe the rights, obligations, and responsibilities
+                    between Franholdings ("Company") providing the "DidI" app ("Service") and the members using it.</p>
+            </section>
+
+            <section>
+                <h2>Article 2 (Service Details)</h2>
+                <p>The 'Service' utilizes AI technology and smartphone sensor data to provide the following features:
+                </p>
+                <div class="term-box">
+                    <ul>
+                        <li><strong>Automated Timeline Logging:</strong> Automatically reconstructs your daily schedule
+                            based on location and app usage data.</li>
+                        <li><strong>AI Daily Insights:</strong> Analyzes recorded data to provide personalized feedback
+                            and diary summaries.</li>
+                        <li><strong>Data Analysis Reports:</strong> Provides weekly/monthly time management statistics.
+                        </li>
+                    </ul>
+                </div>
+                <p class="important-text">※ This service is a tool to assist in logging convenience. Users should
+                    acknowledge that AI insights and auto-logging results may differ from reality and should use them
+                    for reference only.</p>
+            </section>
+
+            <section>
+                <h2>Article 3 (Paid Services and Subscriptions)</h2>
+                <p>The 'Service' operates on a paid subscription model to provide seamless functionality.</p>
+                <div class="term-box">
+                    <h3>1. Subscription Products and Payment</h3>
+                    <ul>
+                        <li>Members can purchase monthly or annual subscription products.</li>
+                        <li>Payments are processed through the Google Play Store billing system, and related policies
+                            follow Google's terms.</li>
+                    </ul>
+                    <h3>2. Free Trial Promotion</h3>
+                    <ul>
+                        <li>The Company may provide a separate free trial period during new sign-ups or specific event
+                            periods.</li>
+                        <li>Specific terms and conditions for free trials are prioritized by the information stated on
+                            the payment screen (Paywall).</li>
+                    </ul>
+                    <h3>3. Cancellation and Refunds</h3>
+                    <ul>
+                        <li>Subscription cancellation is possible at any time and must be handled directly in Google
+                            Play Store 'Subscription Management'.</li>
+                        <li>Refunds for already paid periods are processed according to Google Play refund policies.
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+            <section>
+                <h2>Article 4 (Company Obligations)</h2>
+                <p>1. The Company does its best to provide stable services.</p>
+                <p>2. The Company strictly protects user data according to the Privacy Policy, prioritizing on-device
+                    processing to prevent external leaks.</p>
+                <p>3. The Company is not responsible for any deficiencies in AI-generated answers or data errors unless
+                    there is intentional negligence.</p>
+            </section>
+
+            <section>
+                <h2>Article 5 (User Obligations)</h2>
+                <p>Users shall not engage in the following acts:</p>
                 <ul>
-                    <li>회사는 신규 가입 또는 특정 이벤트 기간 동안 별도의 무료 체험 기간을 제공할 수 있습니다.</li>
-                    <li>무료 체험의 구체적인 기간과 조건은 결제 화면(Paywall)에 명시된 내용을 우선하며, 체험 종료 전 구글 플레이의 시스템 알림을 통해 결제 예정임을 안내합니다.</li>
+                    <li>Reverse engineering the service code or accessing servers through abnormal methods.</li>
+                    <li>Stealing others' accounts or using payment information fraudulently.</li>
+                    <li>Misusing recorded data to infringe on the privacy of others.</li>
                 </ul>
-                <h3>3. 해지 및 환불</h3>
+            </section>
+
+            <section>
+                <h2>Article 6 (Suspension and Modification of Service)</h2>
+                <p>The Company may suspend all or part of the service in the following cases:</p>
                 <ul>
-                    <li>구독 해지는 상시 가능하며, 구글 플레이 스토어 '구독 관리'에서 직접 처리해야 합니다.</li>
-                    <li>이미 결제된 기간에 대한 환불은 구글 플레이 환불 정책에 따라 처리됩니다.</li>
+                    <li>Inevitability such as server maintenance or system security updates.</li>
+                    <li>Natural disasters, war, or other national emergencies.</li>
+                    <li>Failures in external API providers (e.g., AI engines) making key features impossible to perform.
+                    </li>
                 </ul>
-            </div>
-        </section>
+            </section>
 
-        <section>
-            <h2>제 4 조 (회사의 포인트 및 의무)</h2>
-            <p>1. 회사는 안정적인 서비스 제공을 위해 최선을 다합니다.</p>
-            <p>2. 회사는 사용자의 데이터를 개인정보 처리방침에 따라 철저히 보호하며, 모든 데이터는 기기 내 처리를 원칙으로 하여 외부 유출을 방지합니다.</p>
-            <p>3. 회사는 AI 기술의 특성상 발생할 수 있는 답변의 미비함이나 데이터 오류에 대해 고의적인 과실이 없는 한 책임을 지지 않습니다.</p>
-        </section>
+            <section>
+                <h2>Article 7 (Governing Law and Jurisdiction)</h2>
+                <p>Matters not specified in these Terms and the interpretation of these Terms shall be governed by the
+                    laws of the Republic of Korea. Any disputes arising from the use of the Service shall be subject to
+                    the jurisdiction of the court overseeing the location of the Company's headquarters.</p>
+            </section>
+        </div>
 
-        <section>
-            <h2>제 5 조 (사용자의 의무)</h2>
-            <p>사용자는 다음 행위를 하여서는 안 됩니다.</p>
-            <ul>
-                <li>서비스의 코드를 역설계(Reverse Engineering) 하거나 비정상적인 방법으로 서버에 접근하는 행위.</li>
-                <li>타인의 계정을 도용하거나 결제 정보를 부정하게 사용하는 행위.</li>
-                <li>기록된 데이터를 타인의 프라이버시를 침해하는 목적으로 악용하는 행위.</li>
-            </ul>
-        </section>
+        <!-- JAPANESE CONTENT -->
+        <div data-lang-content="ja">
+            <header>
+                <h1>なにやったっけ (DidI)</h1>
+                <p>サービス利用規約 (Terms of Service)</p>
+                <p class="last-updated"><span id="last-updated-label-ja">最終更新日:</span> <span
+                        class="last-updated-date"></span></p>
+            </header>
 
-        <section>
-            <h2>제 6 조 (서비스의 중단 및 변경)</h2>
-            <p>회사는 다음의 경우 서비스의 전부 또는 일부를 중단할 수 있습니다.</p>
-            <ul>
-                <li>서버 점검, 시스템 보안 업데이트 등 불가피한 유지보수가 필요한 경우.</li>
-                <li>천재지변, 전시 등 국가 비상사태로 인해 서비스를 제공할 수 없는 경우.</li>
-                <li>AI 엔진 등 외부 API 공급처의 장애로 인해 주요 기능 수행이 불가능한 경우.</li>
-            </ul>
-        </section>
+            <section>
+                <h2>第1条 (目的)</h2>
+                <p>本規約は、「なにやったっけ (DidI)」アプリ（以下「サービス」）を提供するFranholdings（以下「会社」）と、これを利用する会員との間の権利、義務および責任事項を規定することを
+                    目的とします。</p>
+            </section>
 
-        <section>
-            <h2>제 7 조 (준거법 및 관할)</h2>
-            <p>본 약관에 정하지 않은 사항과 본 약관의 해석에 대해서는 대한민국 관련 법령에 따르며, 서비스 이용과 관련하여 발생한 분쟁에 대해서는 회사의 본사 소재지를 관할하는 법원을 전합 관할 법원으로 합니다.</p>
-        </section>
+            <section>
+                <h2>第2条 (サービスの内容)</h2>
+                <p>「サービス」は、人工知能（AI）技術およびスマートフォンのセンサーデータを活用し、以下の機能を提供します。</p>
+                <div class="term-box">
+                    <ul>
+                        <li><strong>自動タイムライン記録：</strong> 位置およびアプリ使用データに基づき、一日のスケジュールを自動的に再構成。</li>
+                        <li><strong>AI デイリーインサイト：</strong> 記録されたデータを分析し、パーソナライズされたフィードバックや日記の要約を提供.</li>
+                        <li><strong>データ分析レポート：</strong> 週単位・月単位の時間管理統計を提供.</li>
+                    </ul>
+                </div>
+                <p class="important-text">※
+                    本サービスは、ユーザーの記録を補助するツールであり、AIインサイトおよび自動記録の結果が実際と異なる場合があることを認識し、参考用としてのみ活用してください。</p>
+            </section>
+
+            <section>
+                <h2>第3条 (有料サービスおよび購読)</h2>
+                <p>「サービス」は、円滑な機能提供のため、有料購読（サブスクリプション）モデルに基づいて運営されます。</p>
+                <div class="term-box">
+                    <h3>1. 購読商品および決済</h3>
+                    <ul>
+                        <li>会員は、月間または年間単位の購読商品を購入できます。</li>
+                        <li>決済はGoogle Play Storeの決済システムを通じて行われ、関連ポリシーはGoogleの規約に従います。</li>
+                    </ul>
+                    <h3>2. 無料体験プロモーション</h3>
+                    <ul>
+                        <li>会社は、新規登録または特定のイベント期間中、別途の無料体験期間を提供することがあります。</li>
+                        <li>無料体験の具体的な期間と条件は、決済画面（Paywall）に明示された内容が優先されます。</li>
+                    </ul>
+                    <h3>3. 解約および払い戻し</h3>
+                    <ul>
+                        <li>購読の解約は常時可能であり、Google Play Storeの「定期購入の管理」から直接処理する必要があります。</li>
+                        <li>決済済みの期間に対する払い戻しは、Google Playの払い戻しポリシーに従って処理されます。</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section>
+                <h2>第4条 (会社の義務)</h2>
+                <p>1. 会社は、安定したサービスの提供のために最善を尽くします。</p>
+                <p>2. 会社は、ユーザーのデータをプライバシーポリシーに従って徹底的に保護し、すべてのデータは端末内処理を原則として外部への流出を防止します。</p>
+                <p>3. 会社は、AI技術の特性上発生し得る回答の不備やデータの誤りについて、故意の過失がない限り責任を負いません。</p>
+            </section>
+
+            <section>
+                <h2>第5条 (ユーザーの義務)</h2>
+                <p>ユーザーは以下の行為を行ってはなりません。</p>
+                <ul>
+                    <li>サービスのコードをリバースエンジニアリングしたり、不正な方法でサーバーにアクセスする行為.</li>
+                    <li>他人のアカウントを盗用したり、決済情報を不正に使用する行為.</li>
+                    <li>記録されたデータを他人のプライバシーを侵害する目的で悪用する行為.</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>第6条 (サービスの中断および変更)</h2>
+                <p>会社は、以下の場合、サービスの全部または一部を中断することがあります。</p>
+                <ul>
+                    <li>サーバーの点検、システムセキュリティアップデートなど、不可避な保守が必要な場合.</li>
+                    <li>天災地変、戦争、その他の国家非常事態によりサービスを提供できない場合.</li>
+                    <li>AIエンジンなどの外部API供給元の障害により、主要な機能の実行が不可能な場合.</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>第7条 (準拠法および管轄)</h2>
+                <p>本規約に定めのない事項および本規約の解釈については、大韓民国の関連法令に従い、サービス利用に関して発生した紛争については、会社の本社所在地を管轄する裁判所を専属管轄裁判所とします。</p>
+            </section>
+        </div>
 
         <div class="footer">
             &copy; <span id="display-year"></span> Franholdings. All rights reserved.
@@ -250,9 +508,84 @@
     </div>
 
     <script>
-        document.getElementById('display-year').innerText = new Date().getFullYear();
-    </script>
+        // 날짜 수정은 여기서 한 번만 하시면 모든 언어에 반영됩니다.
+        const UPDATE_DATE = {
+            year: 2026,
+            month: 4,
+            day: 22
+        };
 
+        document.getElementById('display-year').innerText = new Date().getFullYear();
+
+        function setLanguage(lang) {
+            // Update buttons active state
+            const btns = document.querySelectorAll('.lang-btn');
+            btns[0].classList.toggle('active', lang === 'ko');
+            btns[1].classList.toggle('active', lang === 'en');
+            btns[2].classList.toggle('active', lang === 'ja');
+
+            // Show selected content
+            document.querySelectorAll('[data-lang-content]').forEach(content => {
+                content.classList.remove('active');
+                if (content.getAttribute('data-lang-content') === lang) {
+                    content.classList.add('active');
+                }
+            });
+
+            // Update localized dates
+            formatLocalizedDate(lang);
+
+            // Update page title
+            const titles = {
+                'ko': '뭐했지 (DidI) - 서비스 이용약관',
+                'en': 'DidI - Terms of Service',
+                'ja': 'なにやったっけ (DidI) - サービス利用規約'
+            };
+            document.title = titles[lang];
+
+            // Save preference
+            localStorage.setItem('preferred-lang-terms', lang);
+        }
+
+        function formatLocalizedDate(lang) {
+            const dateSpans = document.querySelectorAll('.last-updated-date');
+            let formattedDate = "";
+
+            if (lang === 'ko') {
+                formattedDate = `${UPDATE_DATE.year}년 ${UPDATE_DATE.month}월 ${UPDATE_DATE.day}일`;
+            } else if (lang === 'ja') {
+                formattedDate = `${UPDATE_DATE.year}年${UPDATE_DATE.month}月${UPDATE_DATE.day}日`;
+            } else {
+                // English: Month DD, YYYY
+                const months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+                formattedDate = `${months[UPDATE_DATE.month - 1]} ${UPDATE_DATE.day}, ${UPDATE_DATE.year}`;
+            }
+
+            dateSpans.forEach(span => {
+                span.innerText = formattedDate;
+            });
+        }
+
+        // Auto Detection
+        function detectLanguage() {
+            const savedLang = localStorage.getItem('preferred-lang-terms');
+            if (savedLang) {
+                setLanguage(savedLang);
+                return;
+            }
+
+            const browserLang = navigator.language.toLowerCase();
+            if (browserLang.startsWith('ko')) {
+                setLanguage('ko');
+            } else if (browserLang.startsWith('ja')) {
+                setLanguage('ja');
+            } else {
+                setLanguage('en');
+            }
+        }
+
+        detectLanguage();
+    </script>
 </body>
 
 </html>
